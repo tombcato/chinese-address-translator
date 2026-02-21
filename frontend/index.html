@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Address Translator - 智能中文地址翻译英文神器 | 免费地址中英翻译工具</title>
+  <!-- Основные SEO Meta -->
+  <meta name="description" content="智能无缝将中文地址翻译为标准英文格式。利用AI纠错并补全省市区和邮编，支持高德地图精准定位。适合外贸、跨境电商、留学生、签证填表使用。" />
+  <meta name="keywords"
+    content="地址翻译, 中文地址翻译英文, address translator, 拼音翻译地址, 中国地址格式翻译, 海淘地址翻译, 中国邮编生成, 高德地图定位, AI地址解析, 跨境电商物流地址计算" />
+  <meta name="author" content="tombcato" />
+
+  <!-- Open Graph (Facebook/LinkedIn等社交分享) -->
+  <meta property="og:title" content="Address Translator - 智能中文地址翻译英文神器" />
+  <meta property="og:description" content="跨境业务必备！提供中文转标准英文地址解析、纠错、补全邮编并附带地图验证。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tombcato.github.io" /> <!-- 请替换为您的真实上线域名 -->
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Address Translator - 智能中文地址翻译" />
+  <meta name="twitter:description" content="跨境业务必备！提供毫无误差的中文转标准英文地址解析、地图验证等高级功能。" />
+  <!-- AMap JS API -->
+  <script>
+    window._AMapSecurityConfig = {
+      securityJsCode: '%VITE_AMAP_SECURITY_CODE%', // Secure code from .env
+    };
+  </script>
+  <script src="https://webapi.amap.com/maps?v=2.0&key=%VITE_AMAP_JS_KEY%"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+--- Test 1 (No space) ---
+{"addressLine1":"No. 85 Huacheng Avenue, Zhujiang New Town, Tianhe District","addressLine2":"Floor 18, Tower A, Gaode Zhitie Plaza","district":"Tianhe District","city":"Guangzhou","state":"Guangdong","postalCode":"","country":"China"}
+--- Test 2 (With space) ---
+{"addressLine1":"No. 85, Huacheng Avenue, Zhujiang New City, Tianhe District","addressLine2":"Floor 18, Tower A, Gaode Property Plaza","district":"Tianhe District","city":"Guangzhou","state":"Guangdong","postalCode":"","country":"China"}

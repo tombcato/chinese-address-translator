@@ -1,0 +1,33 @@
+# Caddyfile (Subdomain Routing Template)
+
+# ——————————————————————————————————————————————————————
+# 📱 前端站点 (如果在 GitHub Pages 部署了前端，建议直接注释或删去这块)
+# ——————————————————————————————————————————————————————
+address.yourdomain.com {
+    reverse_proxy frontend:80
+}
+
+# ——————————————————————————————————————————————————————
+# ⚙️ 后端 API 专属子域名 (Github Pages 前端应该把 URL 指向这里)
+# ——————————————————————————————————————————————————————
+api-address.yourdomain.com {
+    # 开启 CORS 响应头安全防护 (如果 FastAPI 代码里没做的话，或者双保险)
+    @cors_preflight method OPTIONS
+    handle @cors_preflight {
+        header Access-Control-Allow-Origin "*"
+        header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+        header Access-Control-Allow-Headers "*"
+        header Access-Control-Max-Age "3600"
+        respond "" 204
+    }
+
+    # 将根目录下所有的请求都透明传递给后端的 8000 端口
+    reverse_proxy backend:8000
+}
+
+# ——————————————————————————————————————————————————————
+# 🧩 未来其他项目的扩容示例 (取消注释即可生效)
+# ——————————————————————————————————————————————————————
+# api-blog.yourdomain.com {
+#     reverse_proxy other-container:8080
+# }
