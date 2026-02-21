@@ -55,7 +55,7 @@ export function InfoModal({ isOpen, onClose }: InfoModalProps) {
                     <ul className="rules-list">
                         <li><strong>智能理解：</strong> 结合启发式规则与LLM，自动纠错与补全省市区划。</li>
                         <li><strong>定位与地理信息：</strong> 基于 <a href="https://lbs.amap.com/" target="_blank" rel="noopener noreferrer" className="info-value link">高德地图</a>。每日免费调用次数有限。</li>
-                        <li><strong>随机地址生成：</strong> 随机生成中国地址，基于 <a href="https://github.com/moonrailgun/chinese-address-generator" target="_blank" rel="noopener noreferrer" className="info-value link">chinese-address-generator</a>。</li>
+                        <li><strong>随机地址生成：</strong> 随机生成中国地址，基于 <a href="https://china-addr.wxlnk.com/" target="_blank" rel="noopener noreferrer" className="info-value link">地址随机生成器</a>和 <a href="https://github.com/moonrailgun/chinese-address-generator" target="_blank" rel="noopener noreferrer" className="info-value link">chinese-address-generator</a>。</li>
                         <li><strong>邮编获取：</strong> 根据省市区县获取邮编，基于 <a href="https://github.com/tombcato/china-zipcode-data" target="_blank" rel="noopener noreferrer" className="info-value link">china-zipcode-data</a>。</li>
                         <li><strong>拼音首字母大写：</strong> 专有名词采用拼音连写且首字母大写（例：大望路 → Dawanglu）。</li>
                         <li><strong>行政区划规范翻译：</strong> 省 (Province)、市 (City)、县 (County)、区 (District)。</li>

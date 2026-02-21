@@ -18,6 +18,10 @@
 
 <p align="center">
   <a href="https://tombcato.github.io/chinese-address-translator" target="_blank"><strong>🔗 立即体验在线版本 (Live Demo) 🔗</strong></a>
+  <br>
+  前端Demo基于Github Pages免费托管
+  <br>
+  后端Demo基于个人服务器Docker部署
 </p>
 
 <div align="center">
@@ -29,12 +33,12 @@
 通过 **AI 智能分词与纠错补全** + **高德地图真实地理校验** 的双轨机制，能将中文地址段，完美翻译成原生欧美使用习惯（由小到大递进）的标准英文格式，并支持拆解为 `Address Line 1`、`Address Line 2`、`City`、`State` 等单独字段。
 
 ## ✨ 核心特性 (Features)
-- **前后端分离：** 后端文件在backend文件夹，前端文件在frontend文件夹
+- **前后端分离：** 后端在backend文件夹，前端在frontend文件夹
 - **AI 解析翻译：** Prompt精心调教多个版本，遵循美式/国际物流规范
 - **高德地图联动：** 自动定位，自动补充邮政编码，并实时锚点验证。
 - **开发者测试器：** 内置中国地址随机生成引擎，无限生成合规的国内地址测试。
-- **现代 UI 体验：** 极简毛玻璃美学，适配桌面/移动端的响应式设计以及深亮色主题无缝切换。
-- **隐私缓存机制：** 翻译结果本地历史记录；服务端采取匿名脱敏去重缓存拦截节约 API 的 Token 消耗。
+- **现代 UI 体验：** 极简毛玻璃，适配桌面/移动端的响应式设计以及深亮色主题无缝切换。
+- **隐私缓存机制：** 翻译结果本地历史记录；服务端可配置去重缓存节约Token 消耗。
 
 ## 🛠️ 技术栈 (Tech Stack)
 
@@ -48,7 +52,7 @@
 * **Framework:** FastAPI, Python 3.10+
 * **Core Logic:** Jionlp 中文地址实体抽取 (NER)
 * **AI Engine:** 兼容 OpenAI 格式的任意大语言模型接口
-* **Data & Cache:** AMap Geocoding API, SQLite Local File Cache
+* **Data & Cache:** AMap Geocoding API, JSON Local File Cache
 
 ---
 
@@ -61,13 +65,13 @@
 cd backend
 cp .env.example .env
 ```
-编辑 `.env` 文件，填入你的密钥池：
+编辑 `.env` 文件，填入你的opeanai兼容密钥池：
 ```env
-OPENAI_API_KEY=sk-your-openai-or-compatible-api-key
-OPENAI_API_BASE=https://api.openai.com/v1
-OPENAI_MODEL=gpt-4o-mini  # 或 deepseek-chat 等
+OPENAI_API_KEY=模型APIKey
+OPENAI_API_BASE=模型API地址
+OPENAI_MODEL=模型名称
 
-AMAP_API_KEY=your-amap-web-service-key # 你的高德Web服务API密钥
+AMAP_API_KEY=高德Web服务API密钥
 ```
 
 进入 `frontend` 目录，同样配置前端所需的环境变量：
@@ -103,22 +107,21 @@ npm run dev
 
 ### 3. 一键 Docker 部署方案 (Docker Compose)
 
-我们在根目录下为您配备了 `docker-compose.yml` 与自带 HTTPS 签发的网关 `Caddyfile`。支持灵活的部署组合。
+根目录下配备了 `docker-compose.yml` 与自带 HTTPS 签发的网关 `Caddyfile`。支持灵活的部署组合。
 
 #### 准备工作
 1. 申请一个域名并解析一个或两个相关子域名（如 `api.youdomain.com`）至您的服务器 IP（A记录）。
 2. 在 `backend/` 创建并填写好 `.env` 配置密钥。
 3. 编辑根目录的 `Caddyfile` 顶部大括号前的内容，填好您设定的**真实子域名**。
 
-#### 部署模式 A：无头 API 模式（推荐，极省资源）
+#### 部署模式 A：只部署后端
 如果你已经将静态前端部署在了 **Github Pages** 等免费平台上，仅需要在服务器部署后端逻辑，直接无参数运行：
 ```bash
 docker compose up -d --build
 ```
 这将会启动 `backend` 与 `caddy`，仅消耗极少的后端内存资源完成架构搭建。
 
-#### 部署模式 B：全栈聚合模式 (Fullstack)
-如果你希望一台服务器从后端 API 运算到前端 UI 展示**全部包揽**，只需加上全栈配置文件标签：
+#### 部署模式 B：部署前后端聚合模式 (Fullstack)
 ```bash
 # 别忘了去前端文件夹 frontend/.env 配置好你的后端 API_BASE 网址
 docker compose --profile fullstack up -d --build
@@ -165,10 +168,10 @@ address-translator/
 
 ## 鸣谢 (Acknowledgements)
 
-没有以下优秀的开源项目与平台服务，这款构建顺畅的独立工具无法诞生，向它们致敬：
+感谢以下优秀的开源项目与平台服务
 - [china-zipcode-data](https://github.com/tombcato/china-zipcode-data) - 中国省市区县的 行政编码 和 邮政编码 对应数据
 - [Jionlp](https://github.com/dongrixinyu/JioNLP) - 中文 NLP 预处理与地址实体解析依赖库
-- [chinese-address-generator](https://github.com/moonshot-ai/chinese-address-generator) - 为本工具开发者模式提供全国合规地址用例库
+- [chinese-address-generator](https://github.com/moonshot-ai/chinese-address-generator) - 为本工具开发者模式提供全国地址用例库
 - [高德开放平台 AMap API](https://lbs.amap.com/) - 地理空间锚点、地理编码、逆地理编码与渲染引擎
 - [LottieFiles / lottie-react](https://lottiefiles.com/) - 流畅如丝令人愉悦的界面微动效
 

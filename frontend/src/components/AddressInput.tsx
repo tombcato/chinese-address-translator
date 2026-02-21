@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { fabricateFullAddress } from '../utils/address-generator';
+import { fabricateFullAddress, fetchRealisticAddress } from '../utils/address-generator';
 import { PrivacyPolicyModal } from './PrivacyPolicyModal';
 import './AddressInput.css';
 
@@ -25,6 +25,7 @@ export function AddressInput({
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const [isAgreed, setIsAgreed] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [isGeneratingRandom, setIsGeneratingRandom] = useState(false);
 
     // Save agreement state to localStorage so users don't have to click it every time they refresh
     useEffect(() => {
@@ -49,12 +50,18 @@ export function AddressInput({
         }
     };
 
-    const handleRandomAddress = () => {
+    const handleRandomAddress = async () => {
+        if (isGeneratingRandom) return;
+        setIsGeneratingRandom(true);
         try {
-            const address = fabricateFullAddress();
+            const address = await fetchRealisticAddress();
             onChange(address);
         } catch (error) {
             console.error('Failed to generate random address:', error);
+            // 本地兜底已经在 fetchRealisticAddress 内部做过了，如果仍然抛错可以在此处做最后防护
+            onChange(fabricateFullAddress());
+        } finally {
+            setIsGeneratingRandom(false);
         }
     };
 
@@ -84,9 +91,9 @@ export function AddressInput({
                         </svg>
                     </button>
                     <button
-                        className="action-btn-integrated random-btn"
+                        className={`action-btn-integrated random-btn ${isGeneratingRandom ? 'loading' : ''}`}
                         onClick={handleRandomAddress}
-                        disabled={isTranslating}
+                        disabled={isTranslating || isGeneratingRandom}
                         title="随机生成地址"
                         type="button"
                     >

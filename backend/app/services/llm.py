@@ -12,7 +12,8 @@ settings = get_settings()
 
 client = AsyncOpenAI(
     api_key=settings.openai_api_key,
-    base_url=settings.openai_api_base
+    base_url=settings.openai_api_base,
+    timeout=30.0
 )
 
 async def translate_address(address: str, use_abbreviation: bool = False) -> dict:
