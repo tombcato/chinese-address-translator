@@ -8,11 +8,20 @@ services:
       - ./backend/.env
     restart: unless-stopped
 
-  frontend:
-    build:
-      context: ./frontend
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
     ports:
-      - "3000:80"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
     depends_on:
       - backend
-    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
