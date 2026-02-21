@@ -8,6 +8,20 @@ services:
       - ./backend/.env
     restart: unless-stopped
 
+  # ————————————————————————————————————————————————————
+  # 前端服务（默认不启动。只在使用 Github Pages 部署失败时作为全栈备用）
+  # 启动命令：docker-compose --profile fullstack up -d --build
+  # ————————————————————————————————————————————————————
+  frontend:
+    profiles: [ "fullstack" ]
+    build:
+      context: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
