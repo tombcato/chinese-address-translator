@@ -103,12 +103,26 @@ npm run dev
 
 ### 3. 一键 Docker 部署方案 (Docker Compose)
 
-如果您想将该工具快速部署到您的云服务器上并投入生产环境，根目录下提供了高度集成的 `docker-compose.yml` 及 `Caddyfile` 支持自动签发 HTTPS 证书。
+我们在根目录下为您配备了 `docker-compose.yml` 与自带 HTTPS 签发的网关 `Caddyfile`。支持灵活的部署组合。
 
+#### 准备工作
+1. 申请一个域名并解析一个或两个相关子域名（如 `api.youdomain.com`）至您的服务器 IP（A记录）。
+2. 在 `backend/` 创建并填写好 `.env` 配置密钥。
+3. 编辑根目录的 `Caddyfile` 顶部大括号前的内容，填好您设定的**真实子域名**。
+
+#### 部署模式 A：无头 API 模式（推荐，极省资源）
+如果你已经将静态前端部署在了 **Github Pages** 等免费平台上，仅需要在服务器部署后端逻辑，直接无参数运行：
 ```bash
 docker-compose up -d --build
 ```
-> **注意：** 部署前请确保在 `Caddyfile` 中修改为你域名配置，并在 `.env` 配置好密钥。
+这将会启动 `backend` 与 `caddy`，仅消耗极少的后端内存资源完成架构搭建。
+
+#### 部署模式 B：全栈聚合模式 (Fullstack)
+如果你希望一台服务器从后端 API 运算到前端 UI 展示**全部包揽**，只需加上全栈配置文件标签：
+```bash
+# 别忘了去前端文件夹 frontend/.env 配置好你的后端 API_BASE 网址
+docker-compose --profile fullstack up -d --build
+```
 
 ---
 
