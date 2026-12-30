@@ -224,6 +224,10 @@ export function ResultPanel({
                     {feedbackStatus === 'error' && '❌ 提交失败，请重试'}
                 </button>
             </div>
+
+            <p className="result-disclaimer">
+                翻译结果由 AI 自动生成，仅供参考。用于邮寄、清关、签证、开户等正式场景前，请以邮政、物流或官方机构核验的信息为准；因直接使用翻译结果造成的退件、延误或其他损失，本工具不承担责任。
+            </p>
         </div>
     );
 }
