@@ -65,14 +65,25 @@
 cd backend
 cp .env.example .env
 ```
-编辑 `.env` 文件，填入你的opeanai兼容密钥池：
+编辑 `.env` 文件，填入模型配置（默认使用 B站 Index-Translate 免费翻译 API）：
 ```env
-OPENAI_API_KEY=模型APIKey
-OPENAI_API_BASE=模型API地址
-OPENAI_MODEL=模型名称
+# 主模型：Index-Translate 免费接口，无需真实 Key，任意非空字符串即可
+OPENAI_API_KEY=index
+OPENAI_API_BASE=https://index-translate.bilibili.com/v1
+OPENAI_MODEL=Index-Translate-35B-A3B
+
+# 备用模型：主模型限流/失败时自动降级（可选，不填则关闭）
+# 示例为智谱，也可换成任意 OpenAI 兼容接口
+FALLBACK_API_KEY=你的智谱APIKey
+FALLBACK_API_BASE=https://open.bigmodel.cn/api/paas/v4
+FALLBACK_MODEL=glm-4-flash
+
+# 翻译缓存（默认开启：重复地址直接命中本地缓存，不消耗模型额度）
+CACHE_ENABLED=true
 
 AMAP_API_KEY=高德Web服务API密钥
 ```
+后端已内置 429/5xx 指数退避重试（`LLM_MAX_RETRIES`，默认 3 次）与主备模型自动降级。
 
 进入 `frontend` 目录，同样配置前端所需的环境变量：
 ```bash

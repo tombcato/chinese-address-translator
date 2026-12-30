@@ -5,16 +5,25 @@ from functools import lru_cache
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
     
-    # OpenAI compatible API
+    # 主模型：OpenAI 兼容 API（默认使用 B站 Index-Translate 免费接口）
     openai_api_key: str = ""
-    openai_api_base: str = "https://api.openai.com/v1"
-    openai_model: str = "gpt-4o-mini"
+    openai_api_base: str = "https://index-translate.bilibili.com/v1"
+    openai_model: str = "Index-Translate-35B-A3B"
+
+    # 备用模型：主模型限流/失败时自动降级，留空则不启用
+    fallback_api_key: str = ""
+    fallback_api_base: str = ""
+    fallback_model: str = ""
+
+    # LLM 请求参数
+    llm_timeout: float = 90.0
+    llm_max_retries: int = 3
     
     # AMap (Gaode) API
     amap_api_key: str = ""
     
     # Cache
-    cache_enabled: bool = False
+    cache_enabled: bool = True
     
     # Feedback
     feedback_max_per_ip_per_day: int = 10
